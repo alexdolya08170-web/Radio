@@ -6,10 +6,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Радіо України - Alex Dolya</title>
   <meta name="description" content="Слухайте радіостанції у високій якості. Hit FM, UA: Українське радіо, Армія FM та інші. Безкоштовно, без реєстрації.">
-  <meta name="keywords" content="радіо україна, слухати радіо, hit fm, армія fm, українське радіо, інтернет радіо, радіо промінь, культура">
+  <meta name="keywords" content="Радіо україна, слухати радіо, hit fm, армія fm, українське радіо, інтернет радіо, радіо промінь, культура">
   <meta name="author" content="Alex Dolya">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://radio-ukraine.example.com/">
+  <link rel="canonical" href="https://alexdolya08170-web.github.io/Radio/">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   
   <meta property="og:type" content="website">
@@ -914,6 +914,10 @@
       }
     };
 
+    const UI_TEXT = {
+      idle: 'Натисніть для відтворення'
+    };
+
     const ui = {
       elements: {
         main: document.getElementById('mainContent'),
@@ -925,8 +929,16 @@
         playerLogo: document.getElementById('playerBarLogo'),
         playerStatus: document.getElementById('playerBarStatus'),
         playIcon: document.getElementById('playPauseIcon'),
+        volBtn: document.getElementById('volumeIcon'),
         volIcon: document.getElementById('volumeIconGlyph'),
         volSlider: document.getElementById('volumeSliderBar')
+      },
+      setCardIdleState(card) {
+        if (!card) return;
+        const statusText = card.querySelector('.station-card__status-text');
+        const playIcon = card.querySelector('.station-card__play-btn-icon');
+        if (statusText) statusText.textContent = UI_TEXT.idle;
+        if (playIcon) playIcon.textContent = 'play_arrow';
       },
       renderTabs() {
         this.elements.main.innerHTML = '';
@@ -984,10 +996,7 @@
       updateCardStatus(id, st) {
         document.querySelectorAll('.station-card').forEach(c => {
           c.classList.remove('station-card--playing', 'station-card--loading');
-          const t = c.querySelector('.station-card__status-text');
-          const i = c.querySelector('.station-card__play-btn-icon');
-          if (t) t.textContent = 'Натисніть для відтворення';
-          if (i) i.textContent = 'play_arrow';
+          this.setCardIdleState(c);
         });
         if (!id) return;
         const a = document.querySelector(`.station-card[data-id="${id}"]`);
@@ -1008,7 +1017,7 @@
           }
         }
       },
-      updatePlayerBar(st) {
+      updatePlayerBar() {
         const { isLoading, isPlaying, currentStation } = state;
         if (currentStation) {
           this.elements.playerName.textContent = currentStation.name;
@@ -1039,7 +1048,7 @@
         }, 3000);
       },
       updateVolumeIcon(m) {
-        this.elements.volIcon.textContent = m || state.volume === 0 ? 'volume_off' : 'volume_up';
+        this.elements.volIcon.textContent = (m || state.volume === 0) ? 'volume_off' : 'volume_up';
       }
     };
 
@@ -1083,14 +1092,14 @@
           }
         });
         document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
-        document.getElementById('volumeSliderBar').addEventListener('input', e => {
+        ui.elements.volSlider.addEventListener('input', e => {
           const v = parseInt(e.target.value);
           state.volume = v;
           state.muted = false;
           this.audio.setVolume(v);
           ui.updateVolumeIcon(false);
         });
-        document.getElementById('volumeIcon').addEventListener('click', () => {
+        ui.elements.volBtn.addEventListener('click', () => {
           state.muted = !state.muted;
           if (state.muted) {
             state.previousVolume = state.volume;
@@ -1098,7 +1107,7 @@
           } else {
             state.volume = state.previousVolume;
           }
-          document.getElementById('volumeSliderBar').value = state.volume;
+          ui.elements.volSlider.value = state.volume;
           this.audio.toggleMute(state.muted, state.previousVolume);
           ui.updateVolumeIcon(state.muted);
         });
@@ -1117,7 +1126,7 @@
               break;
             case 'm':
             case 'M':
-              document.getElementById('volumeIcon').click();
+              ui.elements.volBtn.click();
               break;
           }
         });
@@ -1144,7 +1153,7 @@
           this.audio.pause();
           ui.updateCardStatus(state.currentStation.id, null);
           const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
-          if (c) c.querySelector('.station-card__status-text').textContent = 'Натисніть для відтворення';
+          ui.setCardIdleState(c);
           ui.updatePlayerBar('idle');
         } else {
           this.audio.playStation(state.currentStation);
@@ -1153,7 +1162,7 @@
       adjustVolume(st) {
         state.volume = Math.min(100, Math.max(0, state.volume + st));
         state.muted = false;
-        document.getElementById('volumeSliderBar').value = state.volume;
+        ui.elements.volSlider.value = state.volume;
         this.audio.setVolume(state.volume);
         ui.updateVolumeIcon(false);
       },
@@ -1175,7 +1184,7 @@
           } else {
             visualizer.stop();
             const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
-            if (c) c.querySelector('.station-card__status-text').textContent = 'Натисніть для відтворення';
+            ui.setCardIdleState(c);
           }
         }
       },
@@ -1197,3 +1206,4 @@
   </script>
 </body>
 </html>
+
