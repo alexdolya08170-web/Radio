@@ -1,0 +1,1199 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Радіо України - Alex Dolya</title>
+  <meta name="description" content="Слухайте радіостанції у високій якості. Hit FM, UA: Українське радіо, Армія FM та інші. Безкоштовно, без реєстрації.">
+  <meta name="keywords" content="радіо україна, слухати радіо, hit fm, армія fm, українське радіо, інтернет радіо, радіо промінь, культура">
+  <meta name="author" content="Alex Dolya">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://radio-ukraine.example.com/">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://radio-ukraine.example.com/">
+  <meta property="og:title" content="Радіо України — Слухайте радіостанції у високій якості">
+  <meta property="og:description" content="Слухайте улюблені радіостанції в один клік. Зручний плеєр, стабільні потоки, висока якість звуку.">
+  <meta property="og:image" content="https://radio-ukraine.example.com/og-image.jpg">
+  <meta property="og:locale" content="uk_UA">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RadioStation",
+    "name": "Радіо України",
+    "url": "https://radio-ukraine.example.com",
+    "logo": "https://radio-ukraine.example.com/logo.png",
+    "description": "Агрегатор українських радіостанцій з можливістю прослуховування в реальному часі.",
+    "areaServed": "UA",
+    "potentialAction": {
+      "@type": "ListenAction",
+      "target": "https://radio-ukraine.example.com",
+      "expectsAcceptanceOf": {
+        "@type": "MediaSubscription",
+        "offers": {
+          "@type": "Offer",
+          "price": "0"
+        }
+      }
+    }
+  }
+  </script>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    :root {
+      --color-bg: #0b0d17;
+      --color-surface: #131627;
+      --color-surface--hover: #1a1e35;
+      --color-surface--active: #222745;
+      --color-primary: #3b82f6;
+      --color-primary--light: #60a5fa;
+      --color-primary--glow: rgba(59,130,246,.35);
+      --color-accent: #facc15;
+      --color-text: #e2e8f0;
+      --color-text--muted: #94a3b8;
+      --color-text--dim: #475569;
+      --color-border: #1e2540;
+      --color-border--light: #2a3155;
+      --color-success: #22c55e;
+      --color-warning: #f59e0b;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-md: 0 8px 30px rgba(0,0,0,.4);
+      --shadow-glow: 0 0 30px var(--color-primary--glow);
+      --transition-base: .25s ease;
+      --transition-slow: .4s cubic-bezier(.4,0,.2,1);
+      --font-main: 'Inter', system-ui, sans-serif
+    }
+    html { font-size: 16px; scroll-behavior: smooth }
+    body {
+      font-family: var(--font-main);
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased
+    }
+    .bg-animation {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+    .bg-animation__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .12;
+      animation: orbFloat 20s ease-in-out infinite
+    }
+    .bg-animation__orb--blue {
+      width: 500px;
+      height: 500px;
+      background: var(--color-primary);
+      top: -10%;
+      left: -5%;
+      animation-duration: 25s
+    }
+    .bg-animation__orb--yellow {
+      width: 400px;
+      height: 400px;
+      background: var(--color-accent);
+      bottom: -10%;
+      right: -5%;
+      animation-duration: 30s;
+      animation-delay: -10s
+    }
+    .bg-animation__orb--purple {
+      width: 350px;
+      height: 350px;
+      background: #8b5cf6;
+      top: 40%;
+      right: 20%;
+      animation-duration: 22s;
+      animation-delay: -5s
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0,0) scale(1) }
+      50% { transform: translate(-20px,50px) scale(.95) }
+    }
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      min-height: 100vh
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem 0
+    }
+    .header__title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--color-primary--light), var(--color-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem
+    }
+    .header__subtitle {
+      font-size: clamp(.9rem, 2vw, 1.1rem);
+      font-weight: 500;
+      color: var(--color-text--muted);
+      opacity: .8;
+      letter-spacing: .05em;
+      margin: 0
+    }
+    .tabs { margin-bottom: 2rem }
+    .tabs__list {
+      display: flex;
+      gap: .5rem;
+      overflow-x: auto;
+      padding-bottom: .5rem;
+      scrollbar-width: none;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+    .tabs__list::-webkit-scrollbar { display: none }
+    .tabs__tab {
+      display: inline-flex;
+      align-items: center;
+      padding: .7rem 1.5rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text--muted);
+      font-size: .875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      white-space: nowrap;
+      user-select: none;
+      text-transform: none;
+      letter-spacing: normal
+    }
+    .tabs__tab:hover {
+      background: var(--color-surface--hover);
+      color: var(--color-text);
+      border-color: var(--color-border--light);
+      transform: translateY(-2px)
+    }
+    .tabs__tab--active {
+      background: var(--color-surface--active);
+      color: var(--color-primary--light);
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-glow)
+    }
+    .tab-panel {
+      display: none;
+      animation: panelFadeIn .4s ease
+    }
+    .tab-panel--active { display: block }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(12px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem
+    }
+    .station-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all var(--transition-slow);
+      position: relative;
+      overflow: hidden
+    }
+    .station-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(59,130,246,.03));
+      opacity: 0;
+      transition: opacity var(--transition-base)
+    }
+    .station-card:hover {
+      border-color: var(--color-border--light);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md)
+    }
+    .station-card:hover::before { opacity: 1 }
+    .station-card--playing {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-glow);
+      background: var(--color-surface--active)
+    }
+    .station-card--loading { pointer-events: none }
+    .station-card__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1
+    }
+    .station-card__logo {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--color-surface--active), var(--color-border));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--color-border--light);
+      color: var(--color-primary--light)
+    }
+    .station-card__logo .material-symbols-outlined { font-size: 28px }
+    .station-card__info { flex: 1; min-width: 0 }
+    .station-card__name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: .15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+    .station-card__genre {
+      font-size: .78rem;
+      color: var(--color-text--muted);
+      font-weight: 400
+    }
+    .station-card__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1
+    }
+    .station-card__status-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-width: 0
+    }
+    .station-card__status-text {
+      font-size: .75rem;
+      color: var(--color-text--dim);
+      font-weight: 500
+    }
+    .station-card--playing .station-card__status-text {
+      color: var(--color-primary--light)
+    }
+    .station-card__play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      flex-shrink: 0
+    }
+    .station-card__play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--color-primary--glow)
+    }
+    .station-card__play-btn-icon {
+      font-size: 22px;
+      transition: all .15s ease
+    }
+    .station-card--playing .station-card__play-btn {
+      background: var(--color-primary--light);
+      animation: pulseBtn 2s ease-in-out infinite
+    }
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 0 0 var(--color-primary--glow) }
+      50% { box-shadow: 0 0 0 10px transparent }
+    }
+    .equalizer {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 20px
+    }
+    .station-card--playing .equalizer,
+    .station-card--loading .equalizer { display: flex }
+    .equalizer__bar {
+      width: 3px;
+      background: var(--color-primary--light);
+      border-radius: 2px;
+      animation: eqBounce .8s ease-in-out infinite
+    }
+    .station-card--loading .equalizer__bar { background: var(--color-text--muted) }
+    .equalizer__bar:nth-child(1) { animation-delay: 0s; height: 8px }
+    .equalizer__bar:nth-child(2) { animation-delay: .1s; height: 14px }
+    .equalizer__bar:nth-child(3) { animation-delay: .2s; height: 10px }
+    .equalizer__bar:nth-child(4) { animation-delay: .3s; height: 18px }
+    .equalizer__bar:nth-child(5) { animation-delay: .15s; height: 12px }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(.4) }
+      50% { transform: scaleY(1) }
+    }
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(11,13,23,.95), rgba(11,13,23,.99));
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--color-border);
+      padding: .75rem 1.5rem;
+      transform: translateY(100%);
+      transition: transform var(--transition-slow)
+    }
+    .player-bar--visible { transform: translateY(0) }
+    .player-bar__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem
+    }
+    .player-bar__station {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex: 1;
+      min-width: 0
+    }
+    .player-bar__station-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--color-surface--active);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--color-border--light);
+      color: var(--color-primary--light)
+    }
+    .player-bar__station-logo .material-symbols-outlined { font-size: 26px }
+    .player-bar__station-info { min-width: 0 }
+    .player-bar__station-name {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+    .player-bar__station-status {
+      font-size: .72rem;
+      color: var(--color-success);
+      display: flex;
+      align-items: center;
+      gap: .35rem
+    }
+    .player-bar__station-status__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-success);
+      animation: dotPulse 1.5s ease-in-out infinite
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1 }
+      50% { opacity: .4 }
+    }
+    .player-bar__controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem
+    }
+    .player-bar__btn {
+      background: none;
+      border: none;
+      color: var(--color-text--muted);
+      cursor: pointer;
+      padding: .5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s ease
+    }
+    .player-bar__btn:hover {
+      color: var(--color-text);
+      background: var(--color-surface--hover)
+    }
+    .player-bar__btn--main {
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 50%
+    }
+    .player-bar__btn--main:hover {
+      background: var(--color-primary--light);
+      transform: scale(1.08);
+      box-shadow: 0 0 20px var(--color-primary--glow)
+    }
+    .player-bar__btn .material-symbols-outlined { font-size: 22px }
+    .player-bar__btn--main .material-symbols-outlined,
+    .player-bar__play-icon { font-size: 28px }
+    .player-bar__volume {
+      display: flex;
+      align-items: center;
+      gap: .5rem
+    }
+    .player-bar__volume-icon {
+      background: none;
+      border: none;
+      padding: .35rem;
+      margin: 0;
+      color: var(--color-text--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: color .15s ease, background .15s ease
+    }
+    .player-bar__volume-icon .material-symbols-outlined { font-size: 22px }
+    .player-bar__volume-icon:hover {
+      color: var(--color-text);
+      background: var(--color-surface--hover)
+    }
+    .player-bar__volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--color-border);
+      outline: none;
+      cursor: pointer
+    }
+    .player-bar__volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-primary--light);
+      cursor: pointer;
+      transition: transform .15s ease
+    }
+    .player-bar__volume-slider::-webkit-slider-thumb:hover { transform: scale(1.3) }
+    .player-bar__volume-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-primary--light);
+      border: none;
+      cursor: pointer
+    }
+    .player-bar__visualizer {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 28px
+    }
+    .player-bar__visualizer-bar {
+      width: 3px;
+      background: var(--color-primary--light);
+      border-radius: 2px;
+      transition: height .1s ease;
+      min-height: 2px
+    }
+    .toast {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
+      z-index: 200;
+      background: var(--color-surface--active);
+      border: 1px solid var(--color-border--light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      box-shadow: 0 16px 50px rgba(0,0,0,.5);
+      transition: transform var(--transition-slow), opacity var(--transition-slow);
+      opacity: 0;
+      max-width: calc(100vw - 3rem);
+      width: max-content;
+      pointer-events: none
+    }
+    .toast--visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto
+    }
+    .footer {
+      text-align: center;
+      padding: 3rem 0 6rem;
+      color: var(--color-text--dim);
+      font-size: .8rem
+    }
+    .footer__text { margin-bottom: .25rem }
+    @media (max-width: 768px) {
+      .app { padding: 1rem 1rem 5rem }
+      .stations-grid { grid-template-columns: 1fr; gap: 1rem }
+      .player-bar__inner { flex-wrap: wrap; gap: .75rem }
+      .player-bar__visualizer { display: none }
+      .player-bar__volume-slider { width: 70px }
+    }
+    @media (max-width: 480px) {
+      .header__title { font-size: 1.6rem }
+      .tabs__tab { padding: .55rem 1rem; font-size: .8rem }
+    }
+    .section-heading {
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--color-text--dim);
+      margin-bottom: 1.25rem;
+      padding-left: .25rem
+    }
+    ::-webkit-scrollbar { width: 6px }
+    ::-webkit-scrollbar-track { background: transparent }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border--light);
+      border-radius: 3px
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-text--dim) }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="bg-animation__orb bg-animation__orb--blue"></div>
+    <div class="bg-animation__orb bg-animation__orb--yellow"></div>
+    <div class="bg-animation__orb bg-animation__orb--purple"></div>
+  </div>
+  <aside class="toast" id="toast" aria-live="polite">
+    <span class="toast__icon material-symbols-outlined" id="toast-icon" aria-hidden="true">radio</span>
+    <span class="toast__message" id="toast-message">Підключення...</span>
+  </aside>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">Радіо України</h1>
+      <p class="header__subtitle">Alex Dolya</p>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="Категорії радіостанцій">
+      <div class="tabs__list" id="tabsList">
+        <button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true" data-tab="all"><span>Усі</span></button>
+        <button class="tabs__tab" role="tab" aria-selected="false" data-tab="news"><span>Новини</span></button>
+        <button class="tabs__tab" role="tab" aria-selected="false" data-tab="music"><span>Музика</span></button>
+        <button class="tabs__tab" role="tab" aria-selected="false" data-tab="rock"><span>Рок</span></button>
+        <button class="tabs__tab" role="tab" aria-selected="false" data-tab="chill"><span>Релакс</span></button>
+        <button class="tabs__tab" role="tab" aria-selected="false" data-tab="culture"><span>Культура</span></button>
+      </div>
+    </nav>
+    <main id="mainContent"></main>
+    <footer class="footer">
+      <p class="footer__text">Радіо України</p>
+    </footer>
+  </div>
+  <div class="player-bar" id="playerBar">
+    <div class="player-bar__inner">
+      <div class="player-bar__station">
+        <div class="player-bar__station-logo" id="playerBarLogo">
+          <span class="material-symbols-outlined">radio</span>
+        </div>
+        <div class="player-bar__station-info">
+          <div class="player-bar__station-name" id="playerBarName">Оберіть станцію</div>
+          <div class="player-bar__station-status">
+            <span class="player-bar__station-status__dot"></span>
+            <span id="playerBarStatus">Готово до відтворення</span>
+          </div>
+        </div>
+      </div>
+      <div class="player-bar__visualizer" id="miniVisualizer"></div>
+      <div class="player-bar__controls">
+        <button class="player-bar__btn player-bar__btn--main" id="btnPlayPause" type="button" title="Грати / Пауза">
+          <span class="material-symbols-outlined player-bar__play-icon" id="playPauseIcon">play_arrow</span>
+        </button>
+      </div> 
+      <div class="player-bar__volume">
+        <button type="button" class="player-bar__volume-icon" id="volumeIcon" title="Вимкнути звук" aria-label="Вимкнути звук">
+          <span class="material-symbols-outlined" id="volumeIconGlyph">volume_up</span>
+        </button>
+        <input type="range" class="player-bar__volume-slider" id="volumeSliderBar" min="0" max="100" value="80">
+      </div>
+    </div>
+  </div>
+  <script>
+    const STATIONS = [
+      { id: 'ua-radio', name: 'Українське радіо', genre: 'Новини / Розмовне', category: 'news', icon: 'mic', streams: ['https://radio.nrcu.gov.ua:8443/ur1-mp3-m', 'https://radio.ukr.radio/ur1-mp3'] },
+      { id: 'radio-promin', name: 'Промінь', genre: 'Молодіжне / Новини', category: 'news', icon: 'wb_sunny', streams: ['https://radio.nrcu.gov.ua:8443/ur2-mp3-m', 'https://radio.ukr.radio/ur2-mp3'] },
+      { id: 'radio-kultura', name: 'Культура', genre: 'Культура / Мистецтво', category: 'culture', icon: 'theater_comedy', streams: ['https://radio.nrcu.gov.ua:8443/ur3-mp3-m', 'https://radio.ukr.radio/ur3-mp3'] },
+      { id: 'arma-radio', name: 'Армія FM', genre: 'Військове / Патріотичне', category: 'news', icon: 'military_tech', streams: ['https://icecast.armyfm.com.ua:8443/ArmyFM', 'https://online-armyfm.radioplayer.ua/ArmyFM'] },
+      { id: 'radio-bayraktar', name: 'Байрактар', genre: 'Патріотичне / Музика', category: 'music', icon: 'flight_takeoff', streams: ['https://online.radiobayraktar.ua/RadioBayraktar_HD', 'https://online.radiobayraktar.ua/RadioBayraktar'] },
+      { id: 'hit-fm', name: 'Hit FM', genre: 'Поп / Хіти', category: 'music', icon: 'local_fire_department', streams: ['https://online.hitfm.ua/HitFM_HD', 'https://online-hitfm.radioplayer.ua/HitFM'] },
+      { id: 'kiss-fm', name: 'KISS FM', genre: 'Dance / EDM', category: 'music', icon: 'graphic_eq', streams: ['https://online.kissfm.ua/KissFM_HD', 'https://online-kissfm.radioplayer.ua/KissFM'] },
+      { id: 'radio-lux', name: 'Радіо Люкс', genre: 'Поп / Хіти', category: 'music', icon: 'diamond', streams: ['https://lux.radio.tvstitch.com/kyiv/lux_adv_sd', 'https://streamvideo.luxnet.ua/luxlviv/luxlviv.stream/playlist.m3u8'] },
+      { id: 'nrj-ukraine', name: 'NRJ Ukraine', genre: 'Поп / Dance', category: 'music', icon: 'bolt', streams: ['https://cast.mediaonline.net.ua/nrj320', 'https://online-nrj.radioplayer.ua/NRJ'] },
+      { id: 'melodia-fm', name: 'Melodia FM', genre: 'Поп / Українська', category: 'music', icon: 'music_note', streams: ['https://online.melodiafm.ua/MelodiaFM', 'https://online-melodia.radioplayer.ua/MelodiaFM'] },
+      { id: 'djfm', name: 'DJ FM', genre: 'Dance / Electronic', category: 'music', icon: 'headphones', streams: ['https://cast.brg.ua/djfmdance_main_public_mp3_hq', 'https://online-djfm.radioplayer.ua/DJFM'] },
+      { id: 'radio-rock', name: 'Радіо Рок', genre: 'Класичний рок', category: 'rock', icon: 'sports_motorsports', streams: ['https://online.radioroks.ua/RadioROKS_HD', 'https://online-radioroks.radioplayer.ua/RadioROKS'] },
+      { id: 'radio-relax', name: 'Radio Relax', genre: 'Чіл / Лаунж', category: 'chill', icon: 'beach_access', streams: ['https://online.radiorelax.ua/RadioRelax', 'https://online-relax.radioplayer.ua/Relax'] },
+      { id: 'radio-nostalgie', name: 'Nostalgie', genre: 'Ретро / Класика', category: 'chill', icon: 'history', streams: ['https://lux.radio.tvstitch.com/kyiv/nst_adv_sd', 'https://online-nostalgia.radioplayer.ua/Nostalgia'] },
+      { id: 'jazz-fm', name: 'Jazz FM', genre: 'Джаз / Імпровізація', category: 'chill', icon: 'piano', streams: ['https://online.radiojazz.ua/RadioJazz', 'https://online-jazz.radioplayer.ua/Jazz'] },
+      { id: 'classic-fm', name: 'Classic FM', genre: 'Класична музика', category: 'culture', icon: 'album', streams: ['https://online.classicradio.com.ua/ClassicRadio', 'https://online-classic.radioplayer.ua/Classic'] },
+      { id: 'radio-shanson', name: 'Шансон', genre: 'Шансон / Авторська', category: 'chill', icon: 'mic_external_on', streams: ['https://cast.brg.ua/shanson_main_public_mp3_hq', 'https://cast.brg.ua/newshanson_main_public_mp3_hq'] }
+    ];
+
+    const CATEGORIES = {
+      all: 'Усі станції',
+      news: 'Новини та інформація',
+      music: 'Музичні станції',
+      rock: 'ROCK-станції',
+      chill: 'Релакс та лаунж',
+      culture: 'Культура та мистецтво'
+    };
+
+    const state = {
+      currentStation: null,
+      isPlaying: false,
+      isLoading: false,
+      currentTab: 'all',
+      volume: 80,
+      stationIndex: -1,
+      muted: false,
+      previousVolume: 80,
+      abortController: null
+    };
+
+    class AudioEngine {
+      constructor() {
+        this.audio = new Audio();
+        this.audio.preload = 'none';
+        this.audio.volume = state.volume / 100;
+        this.currentStreamIndex = 0;
+        this.hls = null;
+        this.isTransitioning = false;
+        this.pendingPlayPromise = null;
+        this.retryCount = 0;
+        this.maxRetries = 3;
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        this.audio.addEventListener('waiting', () => {
+          if (!this.isTransitioning) app.setLoading(true);
+        });
+        this.audio.addEventListener('playing', () => {
+          app.setLoading(false);
+          app.setPlaying(true);
+          this.retryCount = 0;
+          this.pendingPlayPromise = null;
+        });
+        this.audio.addEventListener('pause', () => {
+          if (!this.isTransitioning) app.setPlaying(false);
+        });
+        this.audio.addEventListener('error', (e) => {
+          const err = e.target.error;
+          if (err?.code === MediaError.MEDIA_ERR_ABORTED && this.isTransitioning) return;
+          if (err?.code === MediaError.MEDIA_ERR_NETWORK || err?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) {
+            this.tryNextStream();
+            return;
+          }
+          this.tryNextStream();
+        });
+        this.audio.addEventListener('stalled', () => {
+          setTimeout(() => {
+            if (this.audio.readyState < 2 && state.isLoading && !this.isTransitioning) {
+              this.tryNextStream();
+            }
+          }, 8000);
+        });
+      }
+
+      destroyHLS() {
+        if (this.hls) {
+          this.hls.destroy();
+          this.hls = null;
+        }
+      }
+
+      safePause() {
+        if (this.pendingPlayPromise) {
+          this.pendingPlayPromise.catch(() => {});
+          this.pendingPlayPromise = null;
+        }
+        try {
+          this.audio.pause();
+        } catch (e) {}
+      }
+
+      async safePlay() {
+        try {
+          this.pendingPlayPromise = this.audio.play();
+          await this.pendingPlayPromise;
+          return true;
+        } catch (error) {
+          this.pendingPlayPromise = null;
+          if (error?.name === 'AbortError' || error?.message?.includes('interrupted')) {
+            return false;
+          }
+          if (error?.name === 'NotAllowedError') {
+            app.showToast('info', 'Натисніть будь-де для відтворення');
+            return false;
+          }
+          throw error;
+        }
+      }
+
+      async tryNextStream() {
+        const station = state.currentStation;
+        if (!station) return;
+        this.isTransitioning = true;
+        this.destroyHLS();
+        this.currentStreamIndex++;
+        if (this.currentStreamIndex < station.streams.length) {
+          app.showToast('warning', `Підключення... Спроба ${this.currentStreamIndex + 1}`);
+          await this.playStation(station, true);
+        } else {
+          app.handleStreamFailure();
+          this.currentStreamIndex = 0;
+        }
+        this.isTransitioning = false;
+      }
+
+      async playStation(station, isRetry = false) {
+        if (!isRetry) {
+          if (state.abortController) state.abortController.abort();
+          state.abortController = new AbortController();
+          this.currentStreamIndex = 0;
+        }
+        if (state.abortController?.signal.aborted) return;
+        this.safePause();
+        this.destroyHLS();
+        if (!isRetry) app.setLoading(true);
+        const url = station.streams[this.currentStreamIndex];
+        const streamUrl = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+        try {
+          if (url.endsWith('.m3u8') && Hls.isSupported()) {
+            this.hls = new Hls({
+              enableWorker: true,
+              lowLatencyMode: true,
+              onError: (_, data) => {
+                if (data.fatal) this.tryNextStream();
+              }
+            });
+            this.hls.loadSource(streamUrl);
+            this.hls.attachMedia(this.audio);
+            await new Promise((resolve, reject) => {
+              const onParsed = () => { resolve(); cleanup(); };
+              const onError = (_, data) => { reject(data); cleanup(); };
+              const onTimeout = () => { reject(new Error('HLS timeout')); cleanup(); };
+              const cleanup = () => {
+                this.hls?.off(Hls.Events.MANIFEST_PARSED, onParsed);
+                this.hls?.off(Hls.Events.ERROR, onError);
+              };
+              this.hls.once(Hls.Events.MANIFEST_PARSED, onParsed);
+              this.hls.once(Hls.Events.ERROR, onError);
+              setTimeout(onTimeout, 10000);
+            });
+            const played = await this.safePlay();
+            if (played && !this.isTransitioning) app.onStreamSuccess();
+            return;
+          }
+          this.audio.src = streamUrl;
+          await this.audio.load();
+          const playPromise = this.safePlay();
+          const timeoutPromise = new Promise((_, reject) => 
+            setTimeout(() => reject(new Error('Playback timeout')), 12000)
+          );
+          const result = await Promise.race([playPromise, timeoutPromise]);
+          if (result !== false && !this.isTransitioning) app.onStreamSuccess();
+        } catch (err) {
+          if (err?.name === 'AbortError' && this.isTransitioning) return;
+          if (err?.message?.includes('NAME_NOT_RESOLVED') || err?.message?.includes('Failed to fetch')) {
+            console.warn('DNS/Network error, skipping to next stream');
+          }
+          await this.tryNextStream();
+        }
+      }
+
+      pause() {
+        this.isTransitioning = false;
+        this.safePause();
+      }
+
+      setVolume(val) {
+        this.audio.volume = val / 100;
+      }
+
+      toggleMute(isMuted, prevVol) {
+        this.audio.muted = isMuted;
+        if (!isMuted) this.audio.volume = prevVol / 100;
+      }
+
+      cleanup() {
+        this.isTransitioning = true;
+        this.destroyHLS();
+        this.safePause();
+        this.audio.src = '';
+        this.pendingPlayPromise = null;
+        this.isTransitioning = false;
+      }
+    }
+
+    const visualizer = {
+      frameId: null,
+      startTime: 0,
+      init() {
+        const c = document.getElementById('miniVisualizer');
+        c.innerHTML = '';
+        const f = document.createDocumentFragment();
+        for (let i = 0; i < 24; i++) {
+          const b = document.createElement('div');
+          b.className = 'player-bar__visualizer-bar';
+          b.style.height = '2px';
+          f.appendChild(b);
+        }
+        c.appendChild(f);
+      },
+      start() {
+        if (this.frameId) cancelAnimationFrame(this.frameId);
+        this.startTime = Date.now();
+        this.draw();
+      },
+      stop() {
+        if (this.frameId) {
+          cancelAnimationFrame(this.frameId);
+          this.frameId = null;
+        }
+        document.querySelectorAll('.player-bar__visualizer-bar').forEach(b => {
+          b.style.height = '2px';
+          b.style.background = '';
+        });
+      },
+      draw() {
+        if (!state.isPlaying) return;
+        this.frameId = requestAnimationFrame(() => this.draw());
+        const t = (Date.now() - this.startTime) / 1000;
+        document.querySelectorAll('.player-bar__visualizer-bar').forEach((b, i) => {
+          const v = Math.sin(t * 3 + i * .4) * .35 + Math.sin(t * 5.2 + i * .2) * .25 + .5;
+          const c = Math.max(0, Math.min(1, v));
+          b.style.height = `${Math.max(2, c * 28)}px`;
+          b.style.background = `hsl(${210 + c * 40}, 80%, ${50 + c * 20}%)`;
+        });
+      }
+    };
+
+    const ui = {
+      elements: {
+        main: document.getElementById('mainContent'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toast-message'),
+        toastIcon: document.getElementById('toast-icon'),
+        playerBar: document.getElementById('playerBar'),
+        playerName: document.getElementById('playerBarName'),
+        playerLogo: document.getElementById('playerBarLogo'),
+        playerStatus: document.getElementById('playerBarStatus'),
+        playIcon: document.getElementById('playPauseIcon'),
+        volIcon: document.getElementById('volumeIconGlyph'),
+        volSlider: document.getElementById('volumeSliderBar')
+      },
+      renderTabs() {
+        this.elements.main.innerHTML = '';
+        const f = document.createDocumentFragment();
+        Object.keys(CATEGORIES).forEach(cat => {
+          const p = document.createElement('section');
+          p.className = `tab-panel ${cat === state.currentTab ? 'tab-panel--active' : ''}`;
+          p.id = `panel-${cat}`;
+          const h = document.createElement('p');
+          h.className = 'section-heading';
+          h.textContent = CATEGORIES[cat];
+          const g = document.createElement('div');
+          g.className = 'stations-grid';
+          const fl = cat === 'all' ? STATIONS : STATIONS.filter(s => s.category === cat);
+          fl.forEach(s => g.appendChild(this.createCard(s)));
+          p.append(h, g);
+          f.appendChild(p);
+        });
+        this.elements.main.appendChild(f);
+      },
+      createCard(s) {
+        const c = document.createElement('article');
+        c.className = 'station-card';
+        c.dataset.id = s.id;
+        c.setAttribute('role', 'button');
+        c.setAttribute('tabindex', '0');
+        c.innerHTML = `
+          <div class="station-card__header">
+            <div class="station-card__logo">
+              <span class="material-symbols-outlined">${s.icon}</span>
+            </div>
+            <div class="station-card__info">
+              <h3 class="station-card__name">${s.name}</h3>
+              <p class="station-card__genre">${s.genre}</p>
+            </div>
+          </div>
+          <div class="station-card__status">
+            <div class="station-card__status-row">
+              <div class="equalizer">
+                <div class="equalizer__bar"></div>
+                <div class="equalizer__bar"></div>
+                <div class="equalizer__bar"></div>
+                <div class="equalizer__bar"></div>
+                <div class="equalizer__bar"></div>
+              </div>
+              <span class="station-card__status-text">Натисніть для відтворення</span>
+            </div>
+            <button class="station-card__play-btn" aria-label="Грати">
+              <span class="material-symbols-outlined station-card__play-btn-icon">play_arrow</span>
+            </button>
+          </div>
+        `;
+        return c;
+      },
+      updateCardStatus(id, st) {
+        document.querySelectorAll('.station-card').forEach(c => {
+          c.classList.remove('station-card--playing', 'station-card--loading');
+          const t = c.querySelector('.station-card__status-text');
+          const i = c.querySelector('.station-card__play-btn-icon');
+          if (t) t.textContent = 'Натисніть для відтворення';
+          if (i) i.textContent = 'play_arrow';
+        });
+        if (!id) return;
+        const a = document.querySelector(`.station-card[data-id="${id}"]`);
+        if (a) {
+          if (st === 'loading') {
+            a.classList.add('station-card--loading');
+            if (a.querySelector('.station-card__status-text')) {
+              a.querySelector('.station-card__status-text').textContent = 'Підключення...';
+            }
+          } else if (st === 'playing') {
+            a.classList.add('station-card--playing');
+            if (a.querySelector('.station-card__status-text')) {
+              a.querySelector('.station-card__status-text').textContent = 'Відтворюється';
+            }
+            if (a.querySelector('.station-card__play-btn-icon')) {
+              a.querySelector('.station-card__play-btn-icon').textContent = 'pause';
+            }
+          }
+        }
+      },
+      updatePlayerBar(st) {
+        const { isLoading, isPlaying, currentStation } = state;
+        if (currentStation) {
+          this.elements.playerName.textContent = currentStation.name;
+          this.elements.playerLogo.innerHTML = `<span class="material-symbols-outlined">${currentStation.icon}</span>`;
+          this.elements.playerBar.classList.add('player-bar--visible');
+        }
+        if (isLoading) {
+          this.elements.playerStatus.textContent = 'Підключення...';
+          this.elements.playerStatus.style.color = 'var(--color-warning)';
+          this.elements.playIcon.textContent = 'progress_activity';
+        } else if (isPlaying) {
+          this.elements.playerStatus.textContent = 'Відтворюється';
+          this.elements.playerStatus.style.color = 'var(--color-success)';
+          this.elements.playIcon.textContent = 'pause';
+        } else {
+          this.elements.playerStatus.textContent = 'Призупинено';
+          this.elements.playerStatus.style.color = 'var(--color-text--muted)';
+          this.elements.playIcon.textContent = 'play_arrow';
+        }
+      },
+      showToast(ic, mg) {
+        this.elements.toastIcon.textContent = ic;
+        this.elements.toastMsg.textContent = mg;
+        this.elements.toast.classList.add('toast--visible');
+        clearTimeout(this.toastTimeout);
+        this.toastTimeout = setTimeout(() => {
+          this.elements.toast.classList.remove('toast--visible');
+        }, 3000);
+      },
+      updateVolumeIcon(m) {
+        this.elements.volIcon.textContent = m || state.volume === 0 ? 'volume_off' : 'volume_up';
+      }
+    };
+
+    const app = {
+      audio: null,
+      init() {
+        this.audio = new AudioEngine();
+        visualizer.init();
+        ui.renderTabs();
+        this.setupEventListeners();
+        ui.updateVolumeIcon(state.muted);
+        document.addEventListener('click', () => {
+          if (this.audio?.audio) {
+            this.audio.audio.play().then(() => {
+              this.audio.audio.pause();
+            }).catch(() => {});
+          }
+        }, { once: true });
+      },
+      setupEventListeners() {
+        document.getElementById('tabsList').addEventListener('click', e => {
+          const t = e.target.closest('.tabs__tab');
+          if (!t) return;
+          state.currentTab = t.dataset.tab;
+          document.querySelectorAll('.tabs__tab').forEach(x => {
+            x.classList.toggle('tabs__tab--active', x === t);
+            x.setAttribute('aria-selected', x === t);
+          });
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('tab-panel--active'));
+          document.getElementById(`panel-${state.currentTab}`).classList.add('tab-panel--active');
+        });
+        ui.elements.main.addEventListener('click', e => {
+          const c = e.target.closest('.station-card');
+          if (c) this.selectStation(c.dataset.id);
+        });
+        ui.elements.main.addEventListener('keydown', e => {
+          const c = e.target.closest('.station-card');
+          if (c && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            this.selectStation(c.dataset.id);
+          }
+        });
+        document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
+        document.getElementById('volumeSliderBar').addEventListener('input', e => {
+          const v = parseInt(e.target.value);
+          state.volume = v;
+          state.muted = false;
+          this.audio.setVolume(v);
+          ui.updateVolumeIcon(false);
+        });
+        document.getElementById('volumeIcon').addEventListener('click', () => {
+          state.muted = !state.muted;
+          if (state.muted) {
+            state.previousVolume = state.volume;
+            state.volume = 0;
+          } else {
+            state.volume = state.previousVolume;
+          }
+          document.getElementById('volumeSliderBar').value = state.volume;
+          this.audio.toggleMute(state.muted, state.previousVolume);
+          ui.updateVolumeIcon(state.muted);
+        });
+        document.addEventListener('keydown', e => {
+          if (e.target.tagName === 'INPUT') return;
+          switch (e.key) {
+            case ' ':
+              e.preventDefault();
+              this.togglePlay();
+              break;
+            case 'ArrowUp':
+              this.adjustVolume(5);
+              break;
+            case 'ArrowDown':
+              this.adjustVolume(-5);
+              break;
+            case 'm':
+            case 'M':
+              document.getElementById('volumeIcon').click();
+              break;
+          }
+        });
+        window.addEventListener('beforeunload', () => {
+          this.audio?.cleanup();
+        });
+      },
+      selectStation(id) {
+        const s = STATIONS.find(x => x.id === id);
+        if (!s) return;
+        if (state.currentStation?.id === id) {
+          this.togglePlay();
+          return;
+        }
+        state.currentStation = s;
+        state.stationIndex = STATIONS.indexOf(s);
+        ui.updateCardStatus(id, 'loading');
+        ui.updatePlayerBar('loading');
+        this.audio.playStation(s);
+      },
+      togglePlay() {
+        if (!state.currentStation) return;
+        if (state.isPlaying) {
+          this.audio.pause();
+          ui.updateCardStatus(state.currentStation.id, null);
+          const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
+          if (c) c.querySelector('.station-card__status-text').textContent = 'Натисніть для відтворення';
+          ui.updatePlayerBar('idle');
+        } else {
+          this.audio.playStation(state.currentStation);
+        }
+      },
+      adjustVolume(st) {
+        state.volume = Math.min(100, Math.max(0, state.volume + st));
+        state.muted = false;
+        document.getElementById('volumeSliderBar').value = state.volume;
+        this.audio.setVolume(state.volume);
+        ui.updateVolumeIcon(false);
+      },
+      setLoading(l) {
+        state.isLoading = l;
+        if (l && state.currentStation) {
+          ui.updateCardStatus(state.currentStation.id, 'loading');
+          ui.updatePlayerBar('loading');
+        }
+      },
+      setPlaying(p) {
+        state.isPlaying = p;
+        if (state.currentStation) {
+          ui.updateCardStatus(state.currentStation.id, p ? 'playing' : null);
+          ui.updatePlayerBar(p ? 'playing' : 'idle');
+          if (p) {
+            visualizer.start();
+            ui.showToast('check_circle', 'Відтворення розпочато');
+          } else {
+            visualizer.stop();
+            const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
+            if (c) c.querySelector('.station-card__status-text').textContent = 'Натисніть для відтворення';
+          }
+        }
+      },
+      onStreamSuccess() {
+        this.setLoading(false);
+        this.setPlaying(true);
+      },
+      handleStreamFailure() {
+        this.setLoading(false);
+        this.setPlaying(false);
+        ui.showToast('error', 'Не вдалося підключитись. Спробуйте іншу станцію.');
+      },
+      showToast(type, msg) {
+        ui.showToast(type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info', msg);
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
