@@ -2,26 +2,30 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Радіо України - Alex Dolya</title>
-  <meta name="description" content="Слухайте радіостанції у високій якості. Hit FM, UA: Українське радіо, Армія FM та інші. Безкоштовно, без реєстрації.">
-  <meta name="keywords" content="Радіо україна, слухати радіо, hit fm, армія fm, українське радіо, інтернет радіо, радіо промінь, культура">
+  <meta name="description" content="Слухайте радіостанції у високій якості. Безкоштовно, без реєстрації, з підтримкою фонового відтворення.">
+  <meta name="keywords" content="Радіо україна, слухати радіо, hit fm, армія fm, українське радіо, інтернет радіо, фонове відтворення">
   <meta name="author" content="Alex Dolya">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://alexdolya08170-web.github.io/Radio/">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   
-  <!-- PWA Meta Tags -->
+  <!-- 🔋 PWA & Background Playback Meta Tags -->
   <meta name="theme-color" content="#3b82f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Радіо України">
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <!-- 🔊 Audio Optimization -->
+  <meta name="format-detection" content="telephone=no">
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://radio-ukraine.example.com/">
-  <meta property="og:title" content="Радіо України — Слухайте радіостанції у високій якості">
-  <meta property="og:description" content="Слухайте улюблені радіостанції в один клік. Зручний плеєр, висока якість звуку.">
+  <meta property="og:title" content="Радіо України — Фонове відтворення">
+  <meta property="og:description" content="Слухайте радіо у фоні на ПК та мобільних пристроях">
   <meta property="og:locale" content="uk_UA">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,17 +42,14 @@
     "name": "Радіо України",
     "url": "https://radio-ukraine.example.com",
     "logo": "https://radio-ukraine.example.com/logo.png",
-    "description": "Додаток українських радіостанцій з можливістю прослуховування в реальному часі.",
+    "description": "Додаток українських радіостанцій з підтримкою фонового відтворення",
     "areaServed": "UA",
     "potentialAction": {
       "@type": "ListenAction",
       "target": "https://radio-ukraine.example.com",
       "expectsAcceptanceOf": {
         "@type": "MediaSubscription",
-        "offers": {
-          "@type": "Offer",
-          "price": "0"
-        }
+        "offers": { "@type": "Offer", "price": "0" }
       }
     }
   }
@@ -87,7 +88,14 @@
       color: var(--color-text);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.6
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none
     }
     .material-symbols-outlined {
       font-family: 'Material Symbols Outlined';
@@ -238,7 +246,8 @@
       cursor: pointer;
       transition: all var(--transition-slow);
       position: relative;
-      overflow: hidden
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent
     }
     .station-card::before {
       content: '';
@@ -329,7 +338,8 @@
       justify-content: center;
       cursor: pointer;
       transition: all var(--transition-base);
-      flex-shrink: 0
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent
     }
     .station-card__play-btn:hover {
       transform: scale(1.1);
@@ -377,12 +387,14 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: linear-gradient(180deg, rgba(11,13,23,.95), rgba(11,13,23,.99));
+      background: linear-gradient(180deg, rgba(11,13,23,.98), rgba(11,13,23,1));
       backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--color-border);
       padding: .75rem 1.5rem;
       transform: translateY(100%);
-      transition: transform var(--transition-slow)
+      transition: transform var(--transition-slow);
+      will-change: transform
     }
     .player-bar--visible { transform: translateY(0) }
     .player-bar__inner {
@@ -454,11 +466,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all .15s ease
+      transition: all .15s ease;
+      -webkit-tap-highlight-color: transparent
     }
     .player-bar__btn:hover {
       color: var(--color-text);
       background: var(--color-surface--hover)
+    }
+    .player-bar__btn:active {
+      transform: scale(0.95)
     }
     .player-bar__btn--main {
       width: 48px;
@@ -491,7 +507,8 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      transition: color .15s ease, background .15s ease
+      transition: color .15s ease, background .15s ease;
+      -webkit-tap-highlight-color: transparent
     }
     .player-bar__volume-icon .material-symbols-outlined { font-size: 22px }
     .player-bar__volume-icon:hover {
@@ -572,7 +589,7 @@
     }
     .footer__text { margin-bottom: .25rem }
     
-    /* Mobile hint styles */
+    /* Mobile hint & Wake Lock styles */
     .mobile-hint {
       text-align: center;
       padding: 1rem;
@@ -602,12 +619,53 @@
       color: var(--color-primary--light)
     }
     
+    /* Wake Lock indicator */
+    .wake-lock-indicator {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1rem;
+      background: var(--color-surface--active);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: .8rem;
+      color: var(--color-text--muted);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none
+    }
+    .wake-lock-indicator--active {
+      opacity: 1;
+      color: var(--color-success)
+    }
+    .wake-lock-indicator__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-text--dim);
+      animation: dotPulse 1.5s ease-in-out infinite
+    }
+    .wake-lock-indicator--active .wake-lock-indicator__dot {
+      background: var(--color-success)
+    }
+    
     @media (max-width: 768px) {
       .app { padding: 1rem 1rem 5rem }
       .stations-grid { grid-template-columns: 1fr; gap: 1rem }
       .player-bar__inner { flex-wrap: wrap; gap: .75rem }
       .player-bar__visualizer { display: none }
       .player-bar__volume-slider { width: 70px }
+      .wake-lock-indicator {
+        top: auto;
+        bottom: 80px;
+        right: 1rem;
+        left: 1rem;
+        justify-content: center
+      }
     }
     @media (max-width: 480px) {
       .header__title { font-size: 1.6rem }
@@ -637,15 +695,24 @@
     <div class="bg-animation__orb bg-animation__orb--yellow"></div>
     <div class="bg-animation__orb bg-animation__orb--purple"></div>
   </div>
+  
+  <!-- Wake Lock Indicator -->
+  <div class="wake-lock-indicator" id="wakeLockIndicator">
+    <span class="wake-lock-indicator__dot"></span>
+    <span>🔋 Фоновий режим активний</span>
+  </div>
+  
   <aside class="toast" id="toast" aria-live="polite">
     <span class="toast__icon material-symbols-outlined" id="toast-icon" aria-hidden="true">radio</span>
     <span class="toast__message" id="toast-message">Підключення...</span>
   </aside>
+  
   <div class="app">
     <header class="header">
       <h1 class="header__title">Радіо України</h1>
       <p class="header__subtitle">Alex Dolya</p>
     </header>
+    
     <nav class="tabs" role="tablist" aria-label="Категорії радіостанцій">
       <div class="tabs__list" id="tabsList">
         <button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true" data-tab="all"><span>Усі</span></button>
@@ -656,6 +723,7 @@
         <button class="tabs__tab" role="tab" aria-selected="false" data-tab="culture"><span>Культура</span></button>
       </div>
     </nav>
+    
     <main id="mainContent"></main>
     
     <!-- Mobile hint -->
@@ -666,13 +734,15 @@
         <li>🍎 iOS: тримайте вкладку активною або використовуйте додаток</li>
         <li>🔋 Вимкніть економію батареї для цього сайту</li>
         <li>🎧 Використовуйте кнопки на навушниках для керування</li>
+        <li>💻 ПК: мінімізуйте вікно — радіо продовжить грати</li>
       </ul>
     </div>
     
     <footer class="footer">
-      <p class="footer__text">Радіо України</p>
+      <p class="footer__text">Радіо України • Фонове відтворення підтримується</p>
     </footer>
   </div>
+  
   <div class="player-bar" id="playerBar">
     <div class="player-bar__inner">
       <div class="player-bar__station">
@@ -707,7 +777,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Hidden audio element for background playback -->
+  <audio id="backgroundAudio" preload="none" playsinline webkit-playsinline x5-playsinline></audio>
+
   <script>
+    // ==================== GLOBAL CONFIG ====================
     const STATIONS = [
       { id: 'ua-radio', name: 'Українське радіо', genre: 'Новини / Розмовне', category: 'news', icon: 'mic', streams: ['https://radio.nrcu.gov.ua:8443/ur1-mp3-m', 'https://radio.ukr.radio/ur1-mp3'] },
       { id: 'radio-promin', name: 'Промінь', genre: 'Молодіжне / Новини', category: 'news', icon: 'wb_sunny', streams: ['https://radio.nrcu.gov.ua:8443/ur2-mp3-m', 'https://radio.ukr.radio/ur2-mp3'] },
@@ -747,20 +822,87 @@
       muted: false,
       previousVolume: 80,
       abortController: null,
-      isIOS: /iPhone|iPad|iPod/i.test(navigator.userAgent)
+      isIOS: /iPhone|iPad|iPod/i.test(navigator.userAgent),
+      isAndroid: /Android/i.test(navigator.userAgent),
+      wakeLock: null,
+      wakeLockActive: false,
+      audioUnlocked: false
     };
 
+    // ==================== WAKE LOCK MANAGER ====================
+    const WakeLockManager = {
+      async request() {
+        if (!('wakeLock' in navigator)) {
+          console.log('Wake Lock API not supported');
+          return false;
+        }
+        try {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          state.wakeLockActive = true;
+          this.updateIndicator(true);
+          
+          state.wakeLock.addEventListener('release', () => {
+            state.wakeLockActive = false;
+            this.updateIndicator(false);
+          });
+          
+          console.log('Wake Lock acquired');
+          return true;
+        } catch (err) {
+          console.warn('Wake Lock error:', err);
+          return false;
+        }
+      },
+      
+      async release() {
+        if (state.wakeLock && state.wakeLockActive) {
+          await state.wakeLock.release();
+          state.wakeLock = null;
+          state.wakeLockActive = false;
+          this.updateIndicator(false);
+          console.log('Wake Lock released');
+        }
+      },
+      
+      updateIndicator(active) {
+        const indicator = document.getElementById('wakeLockIndicator');
+        if (indicator) {
+          indicator.classList.toggle('wake-lock-indicator--active', active);
+        }
+      },
+      
+      // Re-acquire wake lock when page becomes visible again
+      async handleVisibilityChange() {
+        if (document.visibilityState === 'visible' && state.isPlaying) {
+          await this.request();
+        }
+      }
+    };
+
+    // ==================== AUDIO ENGINE ====================
     class AudioEngine {
       constructor() {
-        this.audio = new Audio();
+        // Use the hidden audio element for better background support
+        this.audio = document.getElementById('backgroundAudio');
         this.audio.preload = 'none';
         this.audio.volume = state.volume / 100;
+        
+        // Critical attributes for mobile background playback
+        this.audio.setAttribute('playsinline', '');
+        this.audio.setAttribute('webkit-playsinline', '');
+        this.audio.setAttribute('x5-playsinline', '');
+        this.audio.setAttribute('x5-video-player-type', 'h5');
+        
         this.currentStreamIndex = 0;
         this.hls = null;
         this.isTransitioning = false;
         this.pendingPlayPromise = null;
         this.retryCount = 0;
         this.maxRetries = 3;
+        
+        // Keep audio reference in global scope to prevent GC
+        window.__radioAudio = this.audio;
+        
         this.bindEvents();
       }
 
@@ -768,30 +910,65 @@
         this.audio.addEventListener('waiting', () => {
           if (!this.isTransitioning) app.setLoading(true);
         });
+        
         this.audio.addEventListener('playing', () => {
           app.setLoading(false);
           app.setPlaying(true);
           this.retryCount = 0;
           this.pendingPlayPromise = null;
+          
+          // Request wake lock when audio starts playing
+          if (state.isAndroid || !state.isIOS) {
+            WakeLockManager.request();
+          }
         });
+        
         this.audio.addEventListener('pause', () => {
-          if (!this.isTransitioning) app.setPlaying(false);
+          if (!this.isTransitioning) {
+            app.setPlaying(false);
+            // Release wake lock when paused
+            WakeLockManager.release();
+          }
         });
+        
         this.audio.addEventListener('error', (e) => {
           const err = e.target.error;
           if (err?.code === MediaError.MEDIA_ERR_ABORTED && this.isTransitioning) return;
-          if (err?.code === MediaError.MEDIA_ERR_NETWORK || err?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) {
+          
+          if (err?.code === MediaError.MEDIA_ERR_NETWORK || 
+              err?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED) {
             this.tryNextStream();
             return;
           }
           this.tryNextStream();
         });
+        
         this.audio.addEventListener('stalled', () => {
           setTimeout(() => {
             if (this.audio.readyState < 2 && state.isLoading && !this.isTransitioning) {
               this.tryNextStream();
             }
           }, 8000);
+        });
+        
+        // iOS specific: handle suspend/resume
+        this.audio.addEventListener('suspend', () => {
+          if (state.isIOS && state.isPlaying) {
+            console.log('Audio suspended on iOS - attempting resume');
+            // Try to resume after a short delay
+            setTimeout(() => {
+              if (state.isPlaying && this.audio.paused) {
+                this.audio.play().catch(() => {});
+              }
+            }, 1000);
+          }
+        });
+        
+        // Handle audio focus loss (Android)
+        this.audio.addEventListener('pause', (e) => {
+          if (e.interrupt) {
+            console.log('Audio interrupted by system');
+          }
         });
       }
 
@@ -814,16 +991,24 @@
 
       async safePlay() {
         try {
+          // Unlock audio context on first interaction
+          if (!state.audioUnlocked) {
+            await this.audio.play();
+            this.audio.pause();
+            state.audioUnlocked = true;
+          }
+          
           this.pendingPlayPromise = this.audio.play();
           await this.pendingPlayPromise;
           return true;
         } catch (error) {
           this.pendingPlayPromise = null;
+          
           if (error?.name === 'AbortError' || error?.message?.includes('interrupted')) {
             return false;
           }
           if (error?.name === 'NotAllowedError') {
-            app.showToast('info', 'Натисніть будь-де для відтворення');
+            app.showToast('info', '🔊 Натисніть для дозволу відтворення');
             return false;
           }
           throw error;
@@ -833,11 +1018,13 @@
       async tryNextStream() {
         const station = state.currentStation;
         if (!station) return;
+        
         this.isTransitioning = true;
         this.destroyHLS();
         this.currentStreamIndex++;
+        
         if (this.currentStreamIndex < station.streams.length) {
-          app.showToast('warning', `Підключення... Спроба ${this.currentStreamIndex + 1}`);
+          app.showToast('warning', `🔄 Підключення... Спроба ${this.currentStreamIndex + 1}`);
           await this.playStation(station, true);
         } else {
           app.handleStreamFailure();
@@ -852,50 +1039,68 @@
           state.abortController = new AbortController();
           this.currentStreamIndex = 0;
         }
+        
         if (state.abortController?.signal.aborted) return;
+        
         this.safePause();
         this.destroyHLS();
+        
         if (!isRetry) app.setLoading(true);
+        
         const url = station.streams[this.currentStreamIndex];
         const streamUrl = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+        
         try {
+          // HLS support
           if (url.endsWith('.m3u8') && Hls.isSupported()) {
             this.hls = new Hls({
               enableWorker: true,
               lowLatencyMode: true,
+              backBufferLength: 30,
               onError: (_, data) => {
                 if (data.fatal) this.tryNextStream();
               }
             });
+            
             this.hls.loadSource(streamUrl);
             this.hls.attachMedia(this.audio);
+            
             await new Promise((resolve, reject) => {
               const onParsed = () => { resolve(); cleanup(); };
               const onError = (_, data) => { reject(data); cleanup(); };
               const onTimeout = () => { reject(new Error('HLS timeout')); cleanup(); };
+              
               const cleanup = () => {
                 this.hls?.off(Hls.Events.MANIFEST_PARSED, onParsed);
                 this.hls?.off(Hls.Events.ERROR, onError);
               };
+              
               this.hls.once(Hls.Events.MANIFEST_PARSED, onParsed);
               this.hls.once(Hls.Events.ERROR, onError);
               setTimeout(onTimeout, 10000);
             });
+            
             const played = await this.safePlay();
             if (played && !this.isTransitioning) app.onStreamSuccess();
             return;
           }
+          
+          // Regular stream
           this.audio.src = streamUrl;
           await this.audio.load();
+          
           const playPromise = this.safePlay();
           const timeoutPromise = new Promise((_, reject) => 
             setTimeout(() => reject(new Error('Playback timeout')), 12000)
           );
+          
           const result = await Promise.race([playPromise, timeoutPromise]);
           if (result !== false && !this.isTransitioning) app.onStreamSuccess();
+          
         } catch (err) {
           if (err?.name === 'AbortError' && this.isTransitioning) return;
-          if (err?.message?.includes('NAME_NOT_RESOLVED') || err?.message?.includes('Failed to fetch')) {
+          if (err?.message?.includes('NAME_NOT_RESOLVED') || 
+              err?.message?.includes('Failed to fetch')) {
             console.warn('DNS/Network error, skipping to next stream');
           }
           await this.tryNextStream();
@@ -905,6 +1110,7 @@
       pause() {
         this.isTransitioning = false;
         this.safePause();
+        WakeLockManager.release();
       }
 
       setVolume(val) {
@@ -923,14 +1129,17 @@
         this.audio.src = '';
         this.pendingPlayPromise = null;
         this.isTransitioning = false;
+        WakeLockManager.release();
       }
     }
 
+    // ==================== VISUALIZER ====================
     const visualizer = {
       frameId: null,
       startTime: 0,
       init() {
         const c = document.getElementById('miniVisualizer');
+        if (!c) return;
         c.innerHTML = '';
         const f = document.createDocumentFragment();
         for (let i = 0; i < 24; i++) {
@@ -969,9 +1178,8 @@
       }
     };
 
-    const UI_TEXT = {
-      idle: 'Натисніть для відтворення'
-    };
+    // ==================== UI MANAGER ====================
+    const UI_TEXT = { idle: 'Натисніть для відтворення' };
 
     const ui = {
       elements: {
@@ -987,8 +1195,10 @@
         volBtn: document.getElementById('volumeIcon'),
         volIcon: document.getElementById('volumeIconGlyph'),
         volSlider: document.getElementById('volumeSliderBar'),
-        mobileHint: document.getElementById('mobileHint')
+        mobileHint: document.getElementById('mobileHint'),
+        wakeLockIndicator: document.getElementById('wakeLockIndicator')
       },
+      
       setCardIdleState(card) {
         if (!card) return;
         const statusText = card.querySelector('.station-card__status-text');
@@ -996,6 +1206,7 @@
         if (statusText) statusText.textContent = UI_TEXT.idle;
         if (playIcon) playIcon.textContent = 'play_arrow';
       },
+      
       renderTabs() {
         this.elements.main.innerHTML = '';
         const f = document.createDocumentFragment();
@@ -1015,6 +1226,7 @@
         });
         this.elements.main.appendChild(f);
       },
+      
       createCard(s) {
         const c = document.createElement('article');
         c.className = 'station-card';
@@ -1049,6 +1261,7 @@
         `;
         return c;
       },
+      
       updateCardStatus(id, st) {
         document.querySelectorAll('.station-card').forEach(c => {
           c.classList.remove('station-card--playing', 'station-card--loading');
@@ -1059,20 +1272,18 @@
         if (a) {
           if (st === 'loading') {
             a.classList.add('station-card--loading');
-            if (a.querySelector('.station-card__status-text')) {
-              a.querySelector('.station-card__status-text').textContent = 'Підключення...';
-            }
+            const txt = a.querySelector('.station-card__status-text');
+            if (txt) txt.textContent = 'Підключення...';
           } else if (st === 'playing') {
             a.classList.add('station-card--playing');
-            if (a.querySelector('.station-card__status-text')) {
-              a.querySelector('.station-card__status-text').textContent = 'Відтворюється';
-            }
-            if (a.querySelector('.station-card__play-btn-icon')) {
-              a.querySelector('.station-card__play-btn-icon').textContent = 'pause';
-            }
+            const txt = a.querySelector('.station-card__status-text');
+            if (txt) txt.textContent = 'Відтворюється';
+            const icon = a.querySelector('.station-card__play-btn-icon');
+            if (icon) icon.textContent = 'pause';
           }
         }
       },
+      
       updatePlayerBar() {
         const { isLoading, isPlaying, currentStation } = state;
         if (currentStation) {
@@ -1085,7 +1296,7 @@
           this.elements.playerStatus.style.color = 'var(--color-warning)';
           this.elements.playIcon.textContent = 'progress_activity';
         } else if (isPlaying) {
-          this.elements.playerStatus.textContent = 'Відтворюється';
+          this.elements.playerStatus.textContent = '🔊 Відтворюється у фоні';
           this.elements.playerStatus.style.color = 'var(--color-success)';
           this.elements.playIcon.textContent = 'pause';
         } else {
@@ -1094,6 +1305,7 @@
           this.elements.playIcon.textContent = 'play_arrow';
         }
       },
+      
       showToast(ic, mg) {
         this.elements.toastIcon.textContent = ic;
         this.elements.toastMsg.textContent = mg;
@@ -1103,19 +1315,23 @@
           this.elements.toast.classList.remove('toast--visible');
         }, 3000);
       },
+      
       updateVolumeIcon(m) {
         this.elements.volIcon.textContent = (m || state.volume === 0) ? 'volume_off' : 'volume_up';
       },
+      
       showMobileHint() {
-        if (state.isIOS || /Android/i.test(navigator.userAgent)) {
+        if (state.isIOS || state.isAndroid) {
           this.elements.mobileHint.style.display = 'block';
         }
       }
     };
 
+    // ==================== MAIN APP ====================
     const app = {
       audio: null,
-      init() {
+      
+      async init() {
         this.audio = new AudioEngine();
         visualizer.init();
         ui.renderTabs();
@@ -1123,73 +1339,90 @@
         ui.updateVolumeIcon(state.muted);
         ui.showMobileHint();
         
-        // Unlock audio on first user interaction
-        document.addEventListener('click', () => {
-          if (this.audio?.audio) {
-            this.audio.audio.play().then(() => {
+        // Unlock audio on first user interaction (critical for mobile)
+        const unlockAudio = async () => {
+          if (!state.audioUnlocked && this.audio?.audio) {
+            try {
+              await this.audio.audio.play();
               this.audio.audio.pause();
-            }).catch(() => {});
+              state.audioUnlocked = true;
+              console.log('Audio context unlocked');
+            } catch (e) {
+              console.log('Audio unlock pending user gesture');
+            }
           }
-        }, { once: true });
+          // Remove listeners after first trigger
+          document.removeEventListener('click', unlockAudio);
+          document.removeEventListener('touchstart', unlockAudio);
+        };
+        document.addEventListener('click', unlockAudio, { once: false });
+        document.addEventListener('touchstart', unlockAudio, { once: false });
         
         // Setup Media Session API
         this.setupMediaSession();
         
-        // Handle visibility change for better background playback
+        // Handle visibility changes for background playback
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && state.currentStation && !state.isPlaying) {
-            // Audio might have been paused by system, update UI
-            ui.updatePlayerBar();
+          WakeLockManager.handleVisibilityChange();
+          
+          // Don't pause audio when tab goes to background
+          if (document.visibilityState === 'hidden' && state.isPlaying) {
+            console.log('App in background - keeping audio alive');
           }
         });
+        
+        // Handle page hide/show for mobile
+        document.addEventListener('pagehide', () => {
+          if (state.isPlaying) {
+            console.log('Page hidden - audio should continue');
+          }
+        });
+        
+        // Register service worker for PWA (if available)
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(err => {
+            console.log('SW registration failed:', err);
+          });
+        }
+        
+        // Request wake lock on init for supported devices
+        if ('wakeLock' in navigator && (state.isAndroid || !state.isIOS)) {
+          document.addEventListener('click', () => {
+            if (state.isPlaying) WakeLockManager.request();
+          }, { once: true });
+        }
       },
       
       setupMediaSession() {
         if ('mediaSession' in navigator) {
-          // Set default metadata
           navigator.mediaSession.metadata = new MediaMetadata({
             title: 'Радіо України',
             artist: 'Онлайн радіо',
-            album: 'Радіо України',
+            album: 'Пряма трансляція',
             artwork: [
-              { src: 'https://radio-ukraine.example.com/logo-96.png', sizes: '96x96', type: 'image/png' },
-              { src: 'https://radio-ukraine.example.com/logo-192.png', sizes: '192x192', type: 'image/png' },
-              { src: 'https://radio-ukraine.example.com/logo-512.png', sizes: '512x512', type: 'image/png' }
+              { src: 'logo-96.png', sizes: '96x96', type: 'image/png' },
+              { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'logo-512.png', sizes: '512x512', type: 'image/png' }
             ]
           });
 
-          // Play handler
           navigator.mediaSession.setActionHandler('play', () => {
-            if (state.currentStation && !state.isPlaying) {
-              app.togglePlay();
-            }
+            if (state.currentStation && !state.isPlaying) app.togglePlay();
           });
 
-          // Pause handler
           navigator.mediaSession.setActionHandler('pause', () => {
-            if (state.isPlaying) {
-              app.togglePlay();
-            }
+            if (state.isPlaying) app.togglePlay();
           });
 
-          // Next track handler
-          navigator.mediaSession.setActionHandler('nexttrack', () => {
-            app.playNextStation();
+          navigator.mediaSession.setActionHandler('nexttrack', () => app.playNextStation());
+          navigator.mediaSession.setActionHandler('previoustrack', () => app.playPrevStation());
+          
+          navigator.mediaSession.setActionHandler('seekbackward', () => {
+            app.showToast('info', '📻 Пряма трансляція не підтримує перемотування');
           });
           
-          // Previous track handler
-          navigator.mediaSession.setActionHandler('previoustrack', () => {
-            app.playPrevStation();
-          });
-          
-          // Seek handlers (optional for live radio, but good to have)
-          navigator.mediaSession.setActionHandler('seekbackward', (details) => {
-            // Live radio typically doesn't support seeking
-            app.showToast('info', 'Пряма трансляція не підтримує перемотування');
-          });
-          
-          navigator.mediaSession.setActionHandler('seekforward', (details) => {
-            app.showToast('info', 'Пряма трансляція не підтримує перемотування');
+          navigator.mediaSession.setActionHandler('seekforward', () => {
+            app.showToast('info', '📻 Пряма трансляція не підтримує перемотування');
           });
         }
       },
@@ -1201,15 +1434,16 @@
             artist: state.currentStation.genre,
             album: 'Радіо України',
             artwork: [
-              { src: 'https://radio-ukraine.example.com/logo-96.png', sizes: '96x96', type: 'image/png' },
-              { src: 'https://radio-ukraine.example.com/logo-192.png', sizes: '192x192', type: 'image/png' },
-              { src: 'https://radio-ukraine.example.com/logo-512.png', sizes: '512x512', type: 'image/png' }
+              { src: 'logo-96.png', sizes: '96x96', type: 'image/png' },
+              { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'logo-512.png', sizes: '512x512', type: 'image/png' }
             ]
           });
         }
       },
       
       setupEventListeners() {
+        // Tabs
         document.getElementById('tabsList').addEventListener('click', e => {
           const t = e.target.closest('.tabs__tab');
           if (!t) return;
@@ -1218,13 +1452,18 @@
             x.classList.toggle('tabs__tab--active', x === t);
             x.setAttribute('aria-selected', x === t);
           });
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('tab-panel--active'));
+          document.querySelectorAll('.tab-panel').forEach(p => {
+            p.classList.remove('tab-panel--active');
+          });
           document.getElementById(`panel-${state.currentTab}`).classList.add('tab-panel--active');
         });
+        
+        // Station cards
         ui.elements.main.addEventListener('click', e => {
           const c = e.target.closest('.station-card');
           if (c) this.selectStation(c.dataset.id);
         });
+        
         ui.elements.main.addEventListener('keydown', e => {
           const c = e.target.closest('.station-card');
           if (c && (e.key === 'Enter' || e.key === ' ')) {
@@ -1232,12 +1471,13 @@
             this.selectStation(c.dataset.id);
           }
         });
-        document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
         
-        // Next/Prev station buttons
+        // Player controls
+        document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
         document.getElementById('btnNext').addEventListener('click', () => this.playNextStation());
         document.getElementById('btnPrev').addEventListener('click', () => this.playPrevStation());
         
+        // Volume
         ui.elements.volSlider.addEventListener('input', e => {
           const v = parseInt(e.target.value);
           state.volume = v;
@@ -1245,6 +1485,7 @@
           this.audio.setVolume(v);
           ui.updateVolumeIcon(false);
         });
+        
         ui.elements.volBtn.addEventListener('click', () => {
           state.muted = !state.muted;
           if (state.muted) {
@@ -1257,41 +1498,31 @@
           this.audio.toggleMute(state.muted, state.previousVolume);
           ui.updateVolumeIcon(state.muted);
         });
+        
+        // Keyboard shortcuts
         document.addEventListener('keydown', e => {
           if (e.target.tagName === 'INPUT') return;
           switch (e.key) {
-            case ' ':
-              e.preventDefault();
-              this.togglePlay();
-              break;
-            case 'ArrowUp':
-              this.adjustVolume(5);
-              break;
-            case 'ArrowDown':
-              this.adjustVolume(-5);
-              break;
-            case 'm':
-            case 'M':
-              ui.elements.volBtn.click();
-              break;
-            case 'ArrowRight':
-              this.playNextStation();
-              break;
-            case 'ArrowLeft':
-              this.playPrevStation();
-              break;
+            case ' ': e.preventDefault(); this.togglePlay(); break;
+            case 'ArrowUp': this.adjustVolume(5); break;
+            case 'ArrowDown': this.adjustVolume(-5); break;
+            case 'm': case 'M': ui.elements.volBtn.click(); break;
+            case 'ArrowRight': this.playNextStation(); break;
+            case 'ArrowLeft': this.playPrevStation(); break;
           }
         });
+        
+        // Cleanup on unload
         window.addEventListener('beforeunload', () => {
           this.audio?.cleanup();
+          WakeLockManager.release();
         });
         
-        // Handle audio session interruption (e.g., phone call)
-        this.audio.audio.addEventListener('pause', () => {
-          if (document.hidden && state.isPlaying) {
-            // Audio paused by system while in background
-            state.isPlaying = false;
-            ui.updatePlayerBar();
+        // Handle system audio interruptions
+        this.audio.audio.addEventListener('pause', (e) => {
+          if (document.hidden && state.isPlaying && !e.interrupt) {
+            // System paused audio - try to resume on visibility change
+            console.log('Audio paused by system');
           }
         });
       },
@@ -1299,23 +1530,23 @@
       selectStation(id) {
         const s = STATIONS.find(x => x.id === id);
         if (!s) return;
+        
         if (state.currentStation?.id === id) {
           this.togglePlay();
           return;
         }
+        
         state.currentStation = s;
         state.stationIndex = STATIONS.indexOf(s);
         ui.updateCardStatus(id, 'loading');
         ui.updatePlayerBar('loading');
-        
-        // Update Media Session metadata
         this.updateMediaSessionMetadata();
-        
         this.audio.playStation(s);
       },
       
       togglePlay() {
         if (!state.currentStation) return;
+        
         if (state.isPlaying) {
           this.audio.pause();
           ui.updateCardStatus(state.currentStation.id, null);
@@ -1323,7 +1554,6 @@
           ui.setCardIdleState(c);
           ui.updatePlayerBar('idle');
           
-          // Update Media Session playback state
           if ('mediaSession' in navigator) {
             navigator.mediaSession.playbackState = 'paused';
           }
@@ -1332,8 +1562,8 @@
         }
       },
       
-      adjustVolume(st) {
-        state.volume = Math.min(100, Math.max(0, state.volume + st));
+      adjustVolume(delta) {
+        state.volume = Math.min(100, Math.max(0, state.volume + delta));
         state.muted = false;
         ui.elements.volSlider.value = state.volume;
         this.audio.setVolume(state.volume);
@@ -1343,15 +1573,13 @@
       playNextStation() {
         if (STATIONS.length === 0) return;
         state.stationIndex = (state.stationIndex + 1) % STATIONS.length;
-        const next = STATIONS[state.stationIndex];
-        this.selectStation(next.id);
+        this.selectStation(STATIONS[state.stationIndex].id);
       },
       
       playPrevStation() {
         if (STATIONS.length === 0) return;
         state.stationIndex = (state.stationIndex - 1 + STATIONS.length) % STATIONS.length;
-        const prev = STATIONS[state.stationIndex];
-        this.selectStation(prev.id);
+        this.selectStation(STATIONS[state.stationIndex].id);
       },
       
       setLoading(l) {
@@ -1365,7 +1593,7 @@
       setPlaying(p) {
         state.isPlaying = p;
         
-        // Sync with Media Session API
+        // Sync Media Session
         if ('mediaSession' in navigator) {
           navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
         }
@@ -1373,9 +1601,10 @@
         if (state.currentStation) {
           ui.updateCardStatus(state.currentStation.id, p ? 'playing' : null);
           ui.updatePlayerBar(p ? 'playing' : 'idle');
+          
           if (p) {
             visualizer.start();
-            ui.showToast('check_circle', 'Відтворення розпочато');
+            ui.showToast('check_circle', '✅ Відтворення розпочато');
           } else {
             visualizer.stop();
             const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
@@ -1392,15 +1621,19 @@
       handleStreamFailure() {
         this.setLoading(false);
         this.setPlaying(false);
-        ui.showToast('error', 'Не вдалося підключитись. Спробуйте іншу станцію.');
+        ui.showToast('error', '❌ Не вдалося підключитись. Спробуйте іншу станцію.');
       },
       
       showToast(type, msg) {
-        ui.showToast(type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info', msg);
+        const icons = { success: 'check_circle', error: 'error', warning: 'warning', info: 'info' };
+        ui.showToast(icons[type] || 'info', msg);
       }
     };
 
-    document.addEventListener('DOMContentLoaded', () => app.init());
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      app.init();
+    });
   </script>
 </body>
 </html>
