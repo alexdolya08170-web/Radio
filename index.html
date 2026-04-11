@@ -11,17 +11,12 @@
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://alexdolya08170-web.github.io/Radio/">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  
-  <!-- 🔋 PWA & Background Playback Meta Tags -->
   <meta name="theme-color" content="#3b82f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Радіо України">
   <meta name="mobile-web-app-capable" content="yes">
-  
-  <!-- 🔊 Audio Optimization -->
   <meta name="format-detection" content="telephone=no">
-  
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://radio-ukraine.example.com/">
   <meta property="og:title" content="Радіо України — Фонове відтворення">
@@ -588,8 +583,6 @@
       font-size: .8rem
     }
     .footer__text { margin-bottom: .25rem }
-    
-    /* Mobile hint & Wake Lock styles */
     .mobile-hint {
       text-align: center;
       padding: 1rem;
@@ -618,8 +611,6 @@
       left: 0;
       color: var(--color-primary--light)
     }
-    
-    /* Wake Lock indicator */
     .wake-lock-indicator {
       position: fixed;
       top: 1rem;
@@ -696,7 +687,6 @@
     <div class="bg-animation__orb bg-animation__orb--purple"></div>
   </div>
   
-  <!-- Wake Lock Indicator -->
   <div class="wake-lock-indicator" id="wakeLockIndicator">
     <span class="wake-lock-indicator__dot"></span>
     <span>🔋 Фоновий режим активний</span>
@@ -726,7 +716,6 @@
     
     <main id="mainContent"></main>
     
-    <!-- Mobile hint -->
     <div class="mobile-hint" id="mobileHint" style="display:none">
       💡 <strong>Порада для фонового відтворення:</strong>
       <ul>
@@ -777,12 +766,10 @@
       </div>
     </div>
   </div>
-
-  <!-- Hidden audio element for background playback -->
+  
   <audio id="backgroundAudio" preload="none" playsinline webkit-playsinline x5-playsinline></audio>
 
   <script>
-    // ==================== GLOBAL CONFIG ====================
     const STATIONS = [
       { id: 'ua-radio', name: 'Українське радіо', genre: 'Новини / Розмовне', category: 'news', icon: 'mic', streams: ['https://radio.nrcu.gov.ua:8443/ur1-mp3-m', 'https://radio.ukr.radio/ur1-mp3'] },
       { id: 'radio-promin', name: 'Промінь', genre: 'Молодіжне / Новини', category: 'news', icon: 'wb_sunny', streams: ['https://radio.nrcu.gov.ua:8443/ur2-mp3-m', 'https://radio.ukr.radio/ur2-mp3'] },
@@ -828,8 +815,6 @@
       wakeLockActive: false,
       audioUnlocked: false
     };
-
-    // ==================== WAKE LOCK MANAGER ====================
     const WakeLockManager = {
       async request() {
         if (!('wakeLock' in navigator)) {
@@ -871,7 +856,6 @@
         }
       },
       
-      // Re-acquire wake lock when page becomes visible again
       async handleVisibilityChange() {
         if (document.visibilityState === 'visible' && state.isPlaying) {
           await this.request();
@@ -879,15 +863,11 @@
       }
     };
 
-    // ==================== AUDIO ENGINE ====================
     class AudioEngine {
       constructor() {
-        // Use the hidden audio element for better background support
         this.audio = document.getElementById('backgroundAudio');
         this.audio.preload = 'none';
         this.audio.volume = state.volume / 100;
-        
-        // Critical attributes for mobile background playback
         this.audio.setAttribute('playsinline', '');
         this.audio.setAttribute('webkit-playsinline', '');
         this.audio.setAttribute('x5-playsinline', '');
@@ -899,10 +879,7 @@
         this.pendingPlayPromise = null;
         this.retryCount = 0;
         this.maxRetries = 3;
-        
-        // Keep audio reference in global scope to prevent GC
         window.__radioAudio = this.audio;
-        
         this.bindEvents();
       }
 
@@ -916,8 +893,7 @@
           app.setPlaying(true);
           this.retryCount = 0;
           this.pendingPlayPromise = null;
-          
-          // Request wake lock when audio starts playing
+        
           if (state.isAndroid || !state.isIOS) {
             WakeLockManager.request();
           }
@@ -926,7 +902,6 @@
         this.audio.addEventListener('pause', () => {
           if (!this.isTransitioning) {
             app.setPlaying(false);
-            // Release wake lock when paused
             WakeLockManager.release();
           }
         });
@@ -950,8 +925,6 @@
             }
           }, 8000);
         });
-        
-        // iOS specific: handle suspend/resume
         this.audio.addEventListener('suspend', () => {
           if (state.isIOS && state.isPlaying) {
             console.log('Audio suspended on iOS - attempting resume');
@@ -963,8 +936,6 @@
             }, 1000);
           }
         });
-        
-        // Handle audio focus loss (Android)
         this.audio.addEventListener('pause', (e) => {
           if (e.interrupt) {
             console.log('Audio interrupted by system');
@@ -991,7 +962,6 @@
 
       async safePlay() {
         try {
-          // Unlock audio context on first interaction
           if (!state.audioUnlocked) {
             await this.audio.play();
             this.audio.pause();
@@ -1084,8 +1054,6 @@
             if (played && !this.isTransitioning) app.onStreamSuccess();
             return;
           }
-          
-          // Regular stream
           this.audio.src = streamUrl;
           await this.audio.load();
           
@@ -1132,8 +1100,6 @@
         WakeLockManager.release();
       }
     }
-
-    // ==================== VISUALIZER ====================
     const visualizer = {
       frameId: null,
       startTime: 0,
@@ -1177,10 +1143,7 @@
         });
       }
     };
-
-    // ==================== UI MANAGER ====================
     const UI_TEXT = { idle: 'Натисніть для відтворення' };
-
     const ui = {
       elements: {
         main: document.getElementById('mainContent'),
@@ -1326,8 +1289,6 @@
         }
       }
     };
-
-    // ==================== MAIN APP ====================
     const app = {
       audio: null,
       
@@ -1338,8 +1299,6 @@
         this.setupEventListeners();
         ui.updateVolumeIcon(state.muted);
         ui.showMobileHint();
-        
-        // Unlock audio on first user interaction (critical for mobile)
         const unlockAudio = async () => {
           if (!state.audioUnlocked && this.audio?.audio) {
             try {
@@ -1351,41 +1310,28 @@
               console.log('Audio unlock pending user gesture');
             }
           }
-          // Remove listeners after first trigger
           document.removeEventListener('click', unlockAudio);
           document.removeEventListener('touchstart', unlockAudio);
         };
         document.addEventListener('click', unlockAudio, { once: false });
         document.addEventListener('touchstart', unlockAudio, { once: false });
-        
-        // Setup Media Session API
         this.setupMediaSession();
-        
-        // Handle visibility changes for background playback
         document.addEventListener('visibilitychange', () => {
           WakeLockManager.handleVisibilityChange();
-          
-          // Don't pause audio when tab goes to background
           if (document.visibilityState === 'hidden' && state.isPlaying) {
             console.log('App in background - keeping audio alive');
           }
-        });
-        
-        // Handle page hide/show for mobile
+        });  
         document.addEventListener('pagehide', () => {
           if (state.isPlaying) {
             console.log('Page hidden - audio should continue');
           }
         });
-        
-        // Register service worker for PWA (if available)
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('/sw.js').catch(err => {
             console.log('SW registration failed:', err);
           });
         }
-        
-        // Request wake lock on init for supported devices
         if ('wakeLock' in navigator && (state.isAndroid || !state.isIOS)) {
           document.addEventListener('click', () => {
             if (state.isPlaying) WakeLockManager.request();
@@ -1457,8 +1403,6 @@
           });
           document.getElementById(`panel-${state.currentTab}`).classList.add('tab-panel--active');
         });
-        
-        // Station cards
         ui.elements.main.addEventListener('click', e => {
           const c = e.target.closest('.station-card');
           if (c) this.selectStation(c.dataset.id);
@@ -1471,13 +1415,10 @@
             this.selectStation(c.dataset.id);
           }
         });
-        
-        // Player controls
         document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
         document.getElementById('btnNext').addEventListener('click', () => this.playNextStation());
         document.getElementById('btnPrev').addEventListener('click', () => this.playPrevStation());
         
-        // Volume
         ui.elements.volSlider.addEventListener('input', e => {
           const v = parseInt(e.target.value);
           state.volume = v;
@@ -1629,8 +1570,6 @@
         ui.showToast(icons[type] || 'info', msg);
       }
     };
-
-    // ==================== INIT ====================
     document.addEventListener('DOMContentLoaded', () => {
       app.init();
     });
