@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://radio-ukraine.example.com/">
   <meta property="og:title" content="Радіо України — Фонове відтворення">
-  <meta property="og:description" content="Слухайте радіо у фоні на ПК та мобільних пристроях">
+  <meta property="og:description" content="Слухайте радіо на ПК та мобільних пристроях">
   <meta property="og:locale" content="uk_UA">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1268,11 +1268,11 @@
           this.elements.playerBar.classList.add('player-bar--visible');
         }
         if (isLoading) {
-          this.elements.playerStatus.textContent = 'Підключення...';
+          this.elements.playerStatus.textContent = 'Підключення';
           this.elements.playerStatus.style.color = 'var(--color-warning)';
           this.elements.playIcon.textContent = 'progress_activity';
         } else if (isPlaying) {
-          this.elements.playerStatus.textContent = '🔊 Відтворюється у фоні';
+          this.elements.playerStatus.textContent = 'Відтворюється';
           this.elements.playerStatus.style.color = 'var(--color-success)';
           this.elements.playIcon.textContent = 'pause';
         } else {
