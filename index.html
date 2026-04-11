@@ -689,7 +689,7 @@
   
   <div class="wake-lock-indicator" id="wakeLockIndicator">
     <span class="wake-lock-indicator__dot"></span>
-    <span>🔋 Фоновий режим активний</span>
+    <span>🔋</span>
   </div>
   
   <aside class="toast" id="toast" aria-live="polite">
@@ -1248,7 +1248,7 @@
           this.elements.playerStatus.style.color = 'var(--color-warning)';
           this.elements.playIcon.textContent = 'progress_activity';
         } else if (isPlaying) {
-          this.elements.playerStatus.textContent = '🔊 Відтворюється у фоні';
+          this.elements.playerStatus.textContent = '🔊';
           this.elements.playerStatus.style.color = 'var(--color-success)';
           this.elements.playIcon.textContent = 'pause';
         } else {
