@@ -12,6 +12,14 @@
   <link rel="canonical" href="https://alexdolya08170-web.github.io/Radio/">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#3b82f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Радіо України">
+  <link rel="apple-touch-icon" href="https://radio-ukraine.example.com/logo-192.png">
+  <link rel="manifest" href="manifest.json">
+  
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://radio-ukraine.example.com/">
   <meta property="og:title" content="Радіо України — Слухайте радіостанції у високій якості">
@@ -566,6 +574,37 @@
       font-size: .8rem
     }
     .footer__text { margin-bottom: .25rem }
+    
+    /* Mobile hint styles */
+    .mobile-hint {
+      text-align: center;
+      padding: 1rem;
+      color: var(--color-text--muted);
+      font-size: .85rem;
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      margin: 1rem 0;
+      border: 1px solid var(--color-border)
+    }
+    .mobile-hint ul {
+      margin: .5rem 0 0;
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      display: inline-block
+    }
+    .mobile-hint li {
+      margin: .25rem 0;
+      padding-left: 1.2rem;
+      position: relative
+    }
+    .mobile-hint li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary--light)
+    }
+    
     @media (max-width: 768px) {
       .app { padding: 1rem 1rem 5rem }
       .stations-grid { grid-template-columns: 1fr; gap: 1rem }
@@ -621,6 +660,18 @@
       </div>
     </nav>
     <main id="mainContent"></main>
+    
+    <!-- Mobile hint -->
+    <div class="mobile-hint" id="mobileHint" style="display:none">
+      💡 <strong>Порада для фонового відтворення:</strong>
+      <ul>
+        <li>📱 Android: встановіть як додаток через меню браузера</li>
+        <li>🍎 iOS: тримайте вкладку активною або використовуйте додаток</li>
+        <li>🔋 Вимкніть економію батареї для цього сайту</li>
+        <li>🎧 Використовуйте кнопки на навушниках для керування</li>
+      </ul>
+    </div>
+    
     <footer class="footer">
       <p class="footer__text">Радіо України</p>
     </footer>
@@ -641,8 +692,14 @@
       </div>
       <div class="player-bar__visualizer" id="miniVisualizer"></div>
       <div class="player-bar__controls">
+        <button class="player-bar__btn" id="btnPrev" type="button" title="Попередня станція" aria-label="Попередня станція">
+          <span class="material-symbols-outlined">skip_previous</span>
+        </button>
         <button class="player-bar__btn player-bar__btn--main" id="btnPlayPause" type="button" title="Грати / Пауза">
           <span class="material-symbols-outlined player-bar__play-icon" id="playPauseIcon">play_arrow</span>
+        </button>
+        <button class="player-bar__btn" id="btnNext" type="button" title="Наступна станція" aria-label="Наступна станція">
+          <span class="material-symbols-outlined">skip_next</span>
         </button>
       </div> 
       <div class="player-bar__volume">
@@ -692,7 +749,8 @@
       stationIndex: -1,
       muted: false,
       previousVolume: 80,
-      abortController: null
+      abortController: null,
+      isIOS: /iPhone|iPad|iPod/i.test(navigator.userAgent)
     };
 
     class AudioEngine {
@@ -931,7 +989,8 @@
         playIcon: document.getElementById('playPauseIcon'),
         volBtn: document.getElementById('volumeIcon'),
         volIcon: document.getElementById('volumeIconGlyph'),
-        volSlider: document.getElementById('volumeSliderBar')
+        volSlider: document.getElementById('volumeSliderBar'),
+        mobileHint: document.getElementById('mobileHint')
       },
       setCardIdleState(card) {
         if (!card) return;
@@ -1049,6 +1108,11 @@
       },
       updateVolumeIcon(m) {
         this.elements.volIcon.textContent = (m || state.volume === 0) ? 'volume_off' : 'volume_up';
+      },
+      showMobileHint() {
+        if (state.isIOS || /Android/i.test(navigator.userAgent)) {
+          this.elements.mobileHint.style.display = 'block';
+        }
       }
     };
 
@@ -1060,6 +1124,9 @@
         ui.renderTabs();
         this.setupEventListeners();
         ui.updateVolumeIcon(state.muted);
+        ui.showMobileHint();
+        
+        // Unlock audio on first user interaction
         document.addEventListener('click', () => {
           if (this.audio?.audio) {
             this.audio.audio.play().then(() => {
@@ -1067,7 +1134,84 @@
             }).catch(() => {});
           }
         }, { once: true });
+        
+        // Setup Media Session API
+        this.setupMediaSession();
+        
+        // Handle visibility change for better background playback
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && state.currentStation && !state.isPlaying) {
+            // Audio might have been paused by system, update UI
+            ui.updatePlayerBar();
+          }
+        });
       },
+      
+      setupMediaSession() {
+        if ('mediaSession' in navigator) {
+          // Set default metadata
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: 'Радіо України',
+            artist: 'Онлайн радіо',
+            album: 'Радіо України',
+            artwork: [
+              { src: 'https://radio-ukraine.example.com/logo-96.png', sizes: '96x96', type: 'image/png' },
+              { src: 'https://radio-ukraine.example.com/logo-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'https://radio-ukraine.example.com/logo-512.png', sizes: '512x512', type: 'image/png' }
+            ]
+          });
+
+          // Play handler
+          navigator.mediaSession.setActionHandler('play', () => {
+            if (state.currentStation && !state.isPlaying) {
+              app.togglePlay();
+            }
+          });
+
+          // Pause handler
+          navigator.mediaSession.setActionHandler('pause', () => {
+            if (state.isPlaying) {
+              app.togglePlay();
+            }
+          });
+
+          // Next track handler
+          navigator.mediaSession.setActionHandler('nexttrack', () => {
+            app.playNextStation();
+          });
+          
+          // Previous track handler
+          navigator.mediaSession.setActionHandler('previoustrack', () => {
+            app.playPrevStation();
+          });
+          
+          // Seek handlers (optional for live radio, but good to have)
+          navigator.mediaSession.setActionHandler('seekbackward', (details) => {
+            // Live radio typically doesn't support seeking
+            app.showToast('info', 'Пряма трансляція не підтримує перемотування');
+          });
+          
+          navigator.mediaSession.setActionHandler('seekforward', (details) => {
+            app.showToast('info', 'Пряма трансляція не підтримує перемотування');
+          });
+        }
+      },
+      
+      updateMediaSessionMetadata() {
+        if ('mediaSession' in navigator && state.currentStation) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: state.currentStation.name,
+            artist: state.currentStation.genre,
+            album: 'Радіо України',
+            artwork: [
+              { src: 'https://radio-ukraine.example.com/logo-96.png', sizes: '96x96', type: 'image/png' },
+              { src: 'https://radio-ukraine.example.com/logo-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'https://radio-ukraine.example.com/logo-512.png', sizes: '512x512', type: 'image/png' }
+            ]
+          });
+        }
+      },
+      
       setupEventListeners() {
         document.getElementById('tabsList').addEventListener('click', e => {
           const t = e.target.closest('.tabs__tab');
@@ -1092,6 +1236,11 @@
           }
         });
         document.getElementById('btnPlayPause').addEventListener('click', () => this.togglePlay());
+        
+        // Next/Prev station buttons
+        document.getElementById('btnNext').addEventListener('click', () => this.playNextStation());
+        document.getElementById('btnPrev').addEventListener('click', () => this.playPrevStation());
+        
         ui.elements.volSlider.addEventListener('input', e => {
           const v = parseInt(e.target.value);
           state.volume = v;
@@ -1128,12 +1277,28 @@
             case 'M':
               ui.elements.volBtn.click();
               break;
+            case 'ArrowRight':
+              this.playNextStation();
+              break;
+            case 'ArrowLeft':
+              this.playPrevStation();
+              break;
           }
         });
         window.addEventListener('beforeunload', () => {
           this.audio?.cleanup();
         });
+        
+        // Handle audio session interruption (e.g., phone call)
+        this.audio.audio.addEventListener('pause', () => {
+          if (document.hidden && state.isPlaying) {
+            // Audio paused by system while in background
+            state.isPlaying = false;
+            ui.updatePlayerBar();
+          }
+        });
       },
+      
       selectStation(id) {
         const s = STATIONS.find(x => x.id === id);
         if (!s) return;
@@ -1145,8 +1310,13 @@
         state.stationIndex = STATIONS.indexOf(s);
         ui.updateCardStatus(id, 'loading');
         ui.updatePlayerBar('loading');
+        
+        // Update Media Session metadata
+        this.updateMediaSessionMetadata();
+        
         this.audio.playStation(s);
       },
+      
       togglePlay() {
         if (!state.currentStation) return;
         if (state.isPlaying) {
@@ -1155,10 +1325,16 @@
           const c = document.querySelector(`.station-card[data-id="${state.currentStation.id}"]`);
           ui.setCardIdleState(c);
           ui.updatePlayerBar('idle');
+          
+          // Update Media Session playback state
+          if ('mediaSession' in navigator) {
+            navigator.mediaSession.playbackState = 'paused';
+          }
         } else {
           this.audio.playStation(state.currentStation);
         }
       },
+      
       adjustVolume(st) {
         state.volume = Math.min(100, Math.max(0, state.volume + st));
         state.muted = false;
@@ -1166,6 +1342,21 @@
         this.audio.setVolume(state.volume);
         ui.updateVolumeIcon(false);
       },
+      
+      playNextStation() {
+        if (STATIONS.length === 0) return;
+        state.stationIndex = (state.stationIndex + 1) % STATIONS.length;
+        const next = STATIONS[state.stationIndex];
+        this.selectStation(next.id);
+      },
+      
+      playPrevStation() {
+        if (STATIONS.length === 0) return;
+        state.stationIndex = (state.stationIndex - 1 + STATIONS.length) % STATIONS.length;
+        const prev = STATIONS[state.stationIndex];
+        this.selectStation(prev.id);
+      },
+      
       setLoading(l) {
         state.isLoading = l;
         if (l && state.currentStation) {
@@ -1173,8 +1364,15 @@
           ui.updatePlayerBar('loading');
         }
       },
+      
       setPlaying(p) {
         state.isPlaying = p;
+        
+        // Sync with Media Session API
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
+        }
+        
         if (state.currentStation) {
           ui.updateCardStatus(state.currentStation.id, p ? 'playing' : null);
           ui.updatePlayerBar(p ? 'playing' : 'idle');
@@ -1188,15 +1386,18 @@
           }
         }
       },
+      
       onStreamSuccess() {
         this.setLoading(false);
         this.setPlaying(true);
       },
+      
       handleStreamFailure() {
         this.setLoading(false);
         this.setPlaying(false);
         ui.showToast('error', 'Не вдалося підключитись. Спробуйте іншу станцію.');
       },
+      
       showToast(type, msg) {
         ui.showToast(type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info', msg);
       }
@@ -1206,4 +1407,3 @@
   </script>
 </body>
 </html>
-
